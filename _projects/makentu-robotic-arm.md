@@ -1,21 +1,19 @@
 ---
 layout: page
 title: Turkish Ice Cream Vendor Robot
-description: A hand-tracking robotic arm that won the 2026 MakeNTU Best Maker Award. ｜ Spring 2026
+description: Spring 2026 · Our hand-tracking robotic arm took first place among 44 teams at MakeNTU.
 img: assets/img/projects/makentu-robotic-arm.jpg
 period: "2026-05"
 ---
 
-## Introduction
-
-Our team built a robotic arm that imitates a Turkish ice cream vendor. As someone reaches for the cone, the arm tracks their hand and moves the cone out of reach. I worked on the mechanism, hand tracking, and integration with motor control.
+Reach for the cone and the robot pulls it away. Our team built a robotic arm to recreate a Turkish ice cream vendor’s sleight of hand. We won the **Best Maker Award**, placing first among 44 teams at MakeNTU 2026.
 
 {% include figure.liquid path=page.img class="project-hero" loading="eager" alt="The orange robotic arm prototype with its wiring and motor controller" %}
 
-## Hand tracking and motion control
+## From a reaching hand to a moving cone
 
-A camera and MediaPipe run on a separate computer. The vision service sends hand detections to a FastAPI service on the Raspberry Pi over WebSocket. The Pi uses the incoming detections during the demo and controls the arm through a motor adapter. A mock adapter let us develop and test the software away from the physical arm.
+I designed the arm’s mechanism, implemented hand tracking, and integrated the 3D-printed parts with the motor controls. The challenge was to make the arm react to the person reaching for the cone, so the timing of each move depended on the player.
 
-Our prototype received the Best Maker Award among 44 teams at the MakeNTU Makerathon and earned NT$50,000 in prize money.
+A camera feeds video to MediaPipe on a separate computer. My tracking code sends hand detections over a WebSocket to a Raspberry Pi, which controls the motors. We could test the interaction logic on a laptop using a simulated motor interface before running it on the arm.
 
 [GitHub repository](https://github.com/work-tomorrow/turkish-ice-cream) · [Demo video](https://drive.google.com/file/d/1BFXB1GpudO0woDzYfWKCwXtomD88cyo4/view)

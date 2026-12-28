@@ -18,7 +18,7 @@ nav_order: 2
 
 ## Awards
 
-{% assign awards_by_year = site.data.cv.cv.sections["Awards and Recognition"] | group_by_exp: "award", "award.date | slice: 0, 4" | sort: "name" | reverse %}
+{% assign awards_by_year = site.data.cv.cv.sections.Awards | group_by_exp: "award", "award.date | slice: 0, 4" | sort: "name" | reverse %}
 
 <div class="publications">
   {% for year in awards_by_year %}

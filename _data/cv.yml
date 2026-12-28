@@ -8,91 +8,96 @@ cv:
   sections:
     Education:
       - institution: National Taiwan University
-        area: Department of Electrical Engineering
-        degree: Undergraduate
+        degree: B.S. in Electrical Engineering
         start_date: 2024-09
         end_date: present
-        summary: Double Major in Sociology (Sep 2026 – Present)
+        summary: Second Major in Sociology (Sep 2026 – Present)
         highlights:
-          - "CGPA: 4.02/4.3"
+          - "CGPA: 4.02/4.30"
+          - "Expected graduation: June 2028"
 
     Experience:
-      - company: NTU Next-Generation Automated Surgical Apparatus Lab (NASA Lab)
+      - company: NTU Next-Generation Automated Surgical Apparatus Lab
         position: Undergraduate Researcher
         url: https://cwchenee.wixsite.com/nasa-ntuee
         start_date: 2026-07
         end_date: present
         highlights:
-          - Developing automated tooth-to-robot registration to reduce operator-induced errors and repetitive manual work, targeting a registration error of 0.1 mm.
-          - Accelerated iterative closest point (ICP) registration by 1.5× and introduced one-click workflow automation to an existing dental-preparation grading system.
-          - Presented comparative reviews of contact-based registration methods and their assumptions, limitations, and possible adaptations to dental robotics.
+          - Developing automated tooth-to-robot registration for autonomous root canal treatment, targeting a registration error of 0.1 mm.
+          - Designing experiments to investigate whether combining contact measurements, tool orientation, and known tooth geometry can improve registration accuracy near the treatment site.
+          - Parallelized iterative closest point (ICP) registration to achieve a 1.5× speedup and automated batch evaluation of dental preparations.
 
-      - company: NTU Robot Learning Lab (RL Lab)
+      - company: NTU Robot Learning Lab
         position: Undergraduate Researcher
-        url: https://nturll.xyz/about
+        url: https://nturll.netlify.app/about
         start_date: 2026-02
         end_date: 2026-06
         highlights:
-          - Explored uncertainty-guided robotic interaction and reviewed physics-based methods for deformable object reconstruction.
+          - Reviewed physics-based methods for deformable object reconstruction and explored how uncertainty could guide robots in selecting informative interactions.
 
-      - company: Applied Nano-photonics Laboratory (ANPL), RCAS, Academia Sinica
+      - company: Academia Sinica – Research Center for Applied Sciences
         position: Research Intern
-        url: https://sites.google.com/view/rcas-anpl/home?pli=1&authuser=0
+        url: https://sites.google.com/view/rcas-anpl/home
         start_date: 2025-07
         end_date: 2026-06
         highlights:
-          - Modeled and tuned photonic structures, achieving a 2.8-fold enhancement in light-emission intensity from monolayer two-dimensional semiconductors.
-          - Learned electromagnetic simulation independently and introduced it to the lab to support device design.
+          - Independently introduced finite-difference time-domain (FDTD) simulations to screen candidate designs before fabrication, reducing the need for repeated experimental iterations.
+          - Modeled and tuned the optical properties of photonic structures, achieving a 2.8-fold enhancement in light-emission intensity from monolayer two-dimensional semiconductors.
 
-    Awards and Recognition:
-      - name: MakeNTU Makerathon, Best Maker Award
+    Awards:
+      - name: MakeNTU Makerathon, Best Maker Award (1st among 44 teams)
         date: "2026-05"
         highlights:
-          - Built a hand-tracking robotic arm that mimics a Turkish ice cream vendor. Won the Best Maker Award among 44 teams and received NT$50,000 in prize money.
-      - name: RCAS Summer Internship Poster Competition, Gold Award
+          - Built a robotic arm that mimics a Turkish ice cream vendor by pulling the cone away from approaching hands. Designed the arm’s mechanism and implemented vision-based hand tracking to control its movements through a Raspberry Pi.
+      - name: RCAS Summer Internship Poster Competition, Gold Award (59 participants)
         date: "2025-08"
         highlights:
-          - Delivered a one-minute flash talk and presented a poster, earning the Gold Award among 59 teams.
+          - Presented research on light-emission enhancement in 2D semiconductors through a poster and one-minute flash talk.
 
-    Conference Presentations:
-      - bullet: "**S.-X. Hsu (equal contribution)**, “Pose-Guided Proportional Structure Assessment for 2D Illustrated Characters,” *NTU Machine Learning Course Mini-Conference*, 2025. (Accepted for poster presentation)"
-      - bullet: "**S.-X. Hsu (first author)**, “Distributed Bragg Reflector for Light-Coupling Enhancement in 2D Semiconductor,” Optics & Photonics Taiwan International Conference (OPTIC), December 2025. Poster presentation and Student Paper Award finalist."
+    Selected Research Presentations:
+      - bullet: "**S.-X. Hsu** (first author), “Distributed Bragg Reflector for Light-Coupling Enhancement in 2D Semiconductor.” *Optics & Photonics Taiwan International Conference*, 2025. Poster presentation · Student Paper Award finalist."
+      - bullet: "**S.-X. Hsu** (equal contribution), “Pose-Guided Proportional Structure Assessment for 2D Illustrated Characters.” *NTU Machine Learning Course Mini-Conference*, 2025. Accepted for poster presentation."
 
     Projects:
       - name: Inverted Pendulum Control
+        area: Automatic Control / Reinforcement Learning
+        links: "[Video](https://www.youtube.com/playlist?list=PLUr_lWGUlEg0)"
         highlights:
-          - Used a LabVIEW state machine to coordinate autonomous swing-up, PID stabilization, and recovery.
-          - Implemented a deep Q-network controller on a physical inverted pendulum and used MuJoCo simulation to support hardware experiments.
-          - "[YouTube playlist](https://www.youtube.com/playlist?list=PLUr_lWGUlEg0)"
-      - name: Pose-Guided Proportional Structure Assessment
+          - Designed a LabVIEW state machine integrating swing-up, PID stabilization, and recovery, adding a PD recentering controller to address arm drift observed during balancing.
+          - Trained a DQN policy in MuJoCo and deployed it on a physical inverted pendulum, observing variations in performance across experimental sessions.
+      - name: Pose-Guided Proportion Assessment for 2D Characters
+        area: Machine Learning
+        links: "[GitHub](https://github.com/ML-1141/pose-guided-proportional-assessment)"
         highlights:
-          - Compared character proportions with skeletal alignment and a Siamese CNN. Used Grad-CAM to highlight regions that influenced each assessment.
-          - "[GitHub](https://github.com/ML-1141/pose-guided-proportional-assessment)"
+          - Developed a Siamese CNN to compare body proportions across illustrated characters after pose alignment, using Grad-CAM to visualize regions influencing similarity scores.
       - name: LightDance Firmware
+        area: Embedded Systems
+        links: "[Video](https://youtu.be/XBgxhFKJCHk) · [GitHub](https://github.com/YuHsuan0116/LightDance_Firmware)"
         highlights:
-          - Rebuilding an eight-year-old Raspberry Pi playback system as custom ESP32 firmware for LED dance performances.
-          - Implemented frame rendering, playback scheduling, and state-machine control in the initial Player module.
-          - "[GitHub](https://github.com/YuHsuan0116/LightDance_Firmware) · [Performance video](https://youtu.be/XBgxhFKJCHk)"
-      - name: Monopoly Game Website
-        highlights:
-          - Added automated Google Sheets backups for game records and implemented revised game mechanics, asset accounting, and administrative controls for the 2026 NTU EE camp.
-          - "[GitHub](https://github.com/liftleaf1105/camp_monopoly)"
+          - Migrating an eight-year-old Raspberry Pi–based LED performance system to custom ESP32 firmware.
+          - Implemented the playback module to synchronize LED animations through frame rendering, timing control, and state-machine transitions.
       - name: Interactive Wind-Instrument Practice Device
+        area: Wearable Sensing / Embedded Systems
+        links: "[GitHub](https://github.com/kosu516/113-2-car-car-final)"
         highlights:
-          - Built an ESP-based wearable that combines glove-mounted fingering sensors and breath detection across three interactive training modes.
-          - "[GitHub](https://github.com/kosu516/113-2-car-car-final) · [Demo video](https://youtu.be/SX3kKxktHw0)"
+          - Built a wearable device for silent wind-instrument practice, combining glove-mounted fingering sensors and breath detection across three training modes.
+      - name: Monopoly Game Website
+        area: Full-Stack Web Development
+        links: "[Demo](https://kosu516.github.io/camp_monopoly/#/notifications) · [GitHub](https://github.com/kosu516/camp_monopoly)"
+        highlights:
+          - Extended a full-stack multiplayer game platform with updated game mechanics, administrative tools, and automated data backups.
 
     Technical Skills:
       - label: Programming
         details: Python, C/C++, MATLAB
-      - label: Machine Learning & Computer Vision
+      - label: Machine Learning & Vision
         details: PyTorch, OpenCV, scikit-learn
-      - label: Simulation & Engineering Software
-        details: MuJoCo, LabVIEW, Tidy3D
-      - label: Embedded Computing Platforms
+      - label: Robotics & Control
+        details: MuJoCo, LabVIEW
+      - label: Embedded Systems
         details: ESP32, Arduino, Raspberry Pi
-      - label: CAD & Hardware Prototyping
-        details: Autodesk Fusion 360, AutoCAD, 3D printing, soldering
+      - label: Engineering & Prototyping
+        details: Fusion 360, AutoCAD, Tidy3D, 3D printing, soldering
 
     Outreach and Leadership:
       - company: Renaissance High School
@@ -111,7 +116,7 @@ cv:
         start_date: 2026-08
         end_date: present
         highlights:
-          - Across both roles, proposed revisions to departmental credit requirements, advocated for access to shared spaces, and guided student event organizers.
+          - Proposed revisions to departmental credit requirements, advocated for student access to shared spaces, and provided guidance to student association event organizers.
       - company: NTU Electrical Engineering Girls’ Volleyball Team
         position: Captain
         start_date: 2026-08
@@ -121,13 +126,13 @@ cv:
         start_date: 2025-08
         end_date: 2026-07
         highlights:
-          - Across both roles, led twice-weekly practices and organized training sessions during breaks and team outings.
+          - Led twice-weekly team practices and organized winter and summer break training sessions and team outings.
       - company: NTU EE LightDance Team
         position: Dancer Team Lead
         start_date: 2026-06
         end_date: present
         highlights:
-          - Choreographed performances and led rehearsals for the dance and theatrical segments of the March 2027 NTUEE Night.
+          - Choreographed performances and led dancer rehearsals while preparing dance and theatrical segments for the March 2027 NTUEE Night.
 
     Selected Coursework:
       - bullet: Robot Perception and Learning

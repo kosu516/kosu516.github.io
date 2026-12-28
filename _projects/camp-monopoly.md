@@ -1,24 +1,24 @@
 ---
 layout: page
 title: Monopoly Game Website
-description: Full-stack updates and automated record backups for the 2026 NTU EE camp game. ｜ Summer 2026
+description: Summer 2026 · I automated scoring and backups for a multiplayer game at NTU’s electrical engineering camp.
 img: assets/img/projects/camp-monopoly-thumbnail.png
 detail_image: assets/img/projects/camp-monopoly.jpg
 period: "2026-07"
 ---
 
-## Introduction
-
-This website runs a Monopoly-style game for high school students at the NTU Electrical Engineering camp. I helped update the game mechanics and administrative tools for the 2026 camp.
+At the 2026 NTU EE camp, high school students traded resources and developed properties in a multiplayer Monopoly game. I updated the React interface and Express backend to support the new rules and give staff a way to check the final scores.
 
 {% include figure.liquid path=page.detail_image class="project-hero" loading="eager" alt="Illustrated banner for the 2026 NTU Electrical Engineering camp" %}
 
-## Game rules and staff controls
+## Calculating each team’s assets
 
-The site uses a React frontend, an Express backend, and MongoDB for game state. I translated revised camp rules into updates across the frontend and backend, including how the game accounts for team assets and how staff manage play.
+A team’s cash balance tells only part of the story. I implemented the end-of-game calculation that combines cash, resources at their final prices, and property values including upgrades. Staff can review the breakdown for each team.
 
-## Game-state backups
+## Keeping a record of play
 
-After an earlier data-loss incident, I added automated Google Sheets backups. The backup code snapshots team balances, land ownership, resources, and the active event from MongoDB, then writes them into spreadsheet tabs that staff can review.
+After an earlier camp lost game data, I added automated backups to Google Sheets. Each snapshot records team balances, property ownership, resources, and the active event.
 
-[Website demo](https://kosu516.github.io/camp_monopoly/#/) · [GitHub repository](https://github.com/liftleaf1105/camp_monopoly)
+In the demo, use the **Demo** menu to switch between a team member and an accountant. The demo uses sample data stored in your browser.
+
+[Try the demo](https://kosu516.github.io/camp_monopoly/#/notifications) · [GitHub repository](https://github.com/kosu516/camp_monopoly)

@@ -5,7 +5,7 @@ title: Curriculum Vitae
 nav: true
 nav_order: 5
 cv_pdf: /assets/pdf/si-xian-hsu-cv.pdf
-description: This is Si-Xian's CV. Check the PDF file for more details!
+description: Si-Xian Hsu’s education, research experience, projects, and technical skills.
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/al-folio-cv.css' | relative_url | bust_file_cache }}">
@@ -21,7 +21,7 @@ description: This is Si-Xian's CV. Check the PDF file for more details!
         <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
       </a>
     </h1>
-    <p class="post-description">{{ page.description }}</p>
+    <p class="post-description"><a href="{{ page.cv_pdf | relative_url }}" download>Download CV (PDF)</a></p>
   </header>
 
   <div class="cv-with-sidebar">
@@ -45,8 +45,16 @@ description: This is Si-Xian's CV. Check the PDF file for more details!
               <td class="p-1 pl-2">{{ cv.name | escape }}</td>
             </tr>
             <tr>
+              <th scope="row" class="p-1 pr-2">Website</th>
+              <td class="p-1 pl-2"><a href="{{ '/' | relative_url }}">{{ site.url | remove: 'https://' }}</a></td>
+            </tr>
+            <tr>
               <th scope="row" class="p-1 pr-2">Email</th>
               <td class="p-1 pl-2"><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></td>
+            </tr>
+            <tr>
+              <th scope="row" class="p-1 pr-2">GitHub</th>
+              <td class="p-1 pl-2"><a href="https://github.com/{{ site.data.socials.github_username }}">{{ site.data.socials.github_username }}</a></td>
             </tr>
           </tbody>
         </table>
@@ -100,7 +108,7 @@ description: This is Si-Xian's CV. Check the PDF file for more details!
                     {% if entry.summary %}
                       <p><em>{{ entry.summary | escape }}</em></p>
                     {% endif %}
-                    {% if title == 'Awards and Recognition' %}
+                    {% if title == 'Awards' %}
                       {{ entry.highlights.first | markdownify }}
                     {% else %}
                       {% assign highlights = group_entries | map: 'highlights' | compact %}
@@ -120,11 +128,19 @@ description: This is Si-Xian's CV. Check the PDF file for more details!
                 <li class="list-group-item">
                   {% if title == 'Projects' %}
                     {% assign project = site.projects | where: 'title', entry.name | first %}
-                    {% if project %}
-                      <a href="{{ project.url | relative_url }}">{{ entry.name | escape }}</a>
-                    {% else %}
-                      {{ entry.name | escape }}
-                    {% endif %}
+                    <h3 class="cv-entry-title">
+                      {% if project %}
+                        <a href="{{ project.url | relative_url }}">{{ entry.name | escape }}</a>
+                      {% else %}
+                        {{ entry.name | escape }}
+                      {% endif %}
+                    </h3>
+                    <em>{{ entry.area | escape }}</em> · {{ entry.links | markdownify | strip | remove: '<p>' | remove: '</p>' }}
+                    <ul>
+                      {% for item in entry.highlights %}
+                        <li>{{ item | escape }}</li>
+                      {% endfor %}
+                    </ul>
                   {% elsif entry.bullet %}
                     {{ entry.bullet | markdownify | remove_first: '<p>' | remove: '</p>' }}
                   {% elsif entry.label %}

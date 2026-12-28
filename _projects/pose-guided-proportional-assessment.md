@@ -1,23 +1,23 @@
 ---
 layout: page
-title: Pose-Guided Proportional Structure Assessment
-description: A pose-aware model that scores proportional similarity in 2D character illustrations. ｜ Fall 2025
+title: Pose-Guided Proportion Assessment for 2D Characters
+description: Fall 2025 · We tested how pose alignment affects a model’s ability to spot distorted body proportions.
 img: assets/img/projects/pose-guided-proportional-assessment.jpg
 period: "2025-09"
 ---
 
-## Introduction
-
-We built a model to compare body proportions in 2D character illustrations, even when the characters are drawn in different poses. It outputs a similarity score and a heat map showing which regions influenced the assessment.
+If an illustrated character looks different from a reference, did the artist change the pose or the proportions? We built a model that compares two characters’ skeletons and used controlled distortions to test what the model picked up.
 
 {% include figure.liquid path=page.img class="project-hero" loading="eager" alt="Original and altered character skeletons compared with a Grad-CAM heat map" %}
 
-## Pose alignment and similarity scoring
+## Comparing two ways to align skeletons
 
-The pipeline estimates a skeleton for each character and aligns the skeletons before comparing proportions. We implemented two ways to align them, using a deterministic geometric pipeline and a learned spatial transformer network (STN). A Siamese convolutional neural network then scores the similarity of the pair.
+We trained a Siamese convolutional neural network to score the similarity of two skeletons. In one version, we aligned each torso to a fixed axis and length. In the other, a spatial transformer network learned how to align the skeletons during training.
 
-## Distortion tests and visualization
+## What the average score missed
 
-We generated test cases by applying geometric changes to skeletons and illustrations, such as rescaling one body region or applying a local swirl. We used Grad-CAM to inspect which regions affected the model’s score and compare them with the areas we deliberately distorted.
+We stretched or compressed different parts of each skeleton and checked whether the model could locate the change. The fixed alignment method had higher average accuracy, but Grad-CAM heat maps showed that the model often focused on the upper body, even when we changed the legs.
+
+In [Table 1 of our paper]({{ '/assets/pdf/pose-guided-proportional-assessment-paper.pdf' | relative_url }}#page=6), the accuracy gap between lower- and upper-body distortions narrowed from **83 percentage points** with fixed alignment (89% vs. 6%) to **36 points** with learned alignment (59% vs. 23%). The learned model was more consistent across the two regions, though less accurate on average.
 
 [GitHub repository](https://github.com/ML-1141/pose-guided-proportional-assessment) · [Poster]({{ '/assets/pdf/pose-guided-proportional-assessment-poster.pdf' | relative_url }}) · [Paper]({{ '/assets/pdf/pose-guided-proportional-assessment-paper.pdf' | relative_url }})

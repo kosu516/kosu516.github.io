@@ -2,7 +2,7 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Selected work in control, machine learning, embedded systems, and web development.
+description: Selected projects in robotics, machine learning, embedded systems, and web development.
 nav: true
 nav_order: 3
 horizontal: false
