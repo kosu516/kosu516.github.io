@@ -5,60 +5,25 @@ permalink: /projects/
 description: Selected projects in robotics, machine learning, embedded systems, and web development.
 nav: true
 nav_order: 3
-horizontal: false
 ---
-
-<!-- pages/projects.md -->
-<div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "period" | reverse %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
-
-{% else %}
-
-<!-- Display projects without categories -->
 
 {% assign sorted_projects = site.projects | sort: "period" | reverse %}
 
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
+<div class="projects">
+  {% for project in sorted_projects %}
+    {% assign project_details = project.description | split: " · " %}
+    <a class="project-entry{% if project.featured %} project-featured{% endif %}" href="{{ project.url | relative_url }}">
+      {% if project.featured %}
+        {% include figure.liquid path=project.img class="project-cover" alt="" loading="eager" sizes="(max-width: 600px) 100vw, 320px" %}
+      {% else %}
+        {% include figure.liquid path=project.img class="project-cover" alt="" loading="lazy" sizes="(max-width: 600px) 100vw, 200px" %}
+      {% endif %}
+      <div>
+        {% if project_details.size > 1 %}<span class="project-term">{{ project_details.first | escape }}</span>{% endif %}
+        <h2>{{ project.title | escape }}</h2>
+        <p>{{ project_details.last | escape }}</p>
+        {% if project.featured %}<span class="project-link">View project <span aria-hidden="true">→</span></span>{% endif %}
+      </div>
+    </a>
+  {% endfor %}
 </div>

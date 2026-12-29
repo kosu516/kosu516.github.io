@@ -6,9 +6,32 @@ img: assets/img/projects/pose-guided-proportional-assessment.jpg
 period: "2025-09"
 ---
 
+[Paper]({{ '/assets/pdf/pose-guided-proportional-assessment-paper.pdf' | relative_url }}) · [Poster]({{ '/assets/pdf/pose-guided-proportional-assessment-poster.pdf' | relative_url }}) · [GitHub](https://github.com/ML-1141/pose-guided-proportional-assessment)
+
 When a character’s legs look shorter in one drawing than in another, how much of the difference comes from the pose? We trained a model to compare skeletons from pairs of illustrations and tested it on drawings with known changes in proportion.
 
-{% include figure.liquid path=page.img class="project-hero" loading="eager" alt="Original and altered character skeletons compared with a Grad-CAM heat map" %}
+{% include figure.liquid path=page.img class="project-hero" loading="eager" alt="Original and altered character skeletons compared with a Grad-CAM heat map" caption="We shortened the left side of a skeleton to 70% of its original size. Warmer colors show which regions contributed more to the model’s similarity score." %}
+
+## A higher average hid a blind spot
+
+With fixed alignment, the model passed our test on **89%** of lower-body distortions and just **6%** of upper-body distortions. Its heat maps often highlighted the upper body even when that was the part we changed.
+
+We used Grad-CAM to check which region drove the score. A test passed when the unchanged region showed stronger or more extensive activation than the distorted one.
+
+<table class="table project-results pose-results">
+  <caption>Accuracy by distorted region, rounded to whole percentages. Longer bars mean higher accuracy.</caption>
+  <thead>
+    <tr><th scope="col">Region</th><th scope="col">Fixed</th><th scope="col">Learned</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Lower body</th><td style="--score: 89%">89%</td><td style="--score: 59%">59%</td></tr>
+    <tr><th scope="row">Upper body</th><td style="--score: 6%">6%</td><td style="--score: 23%">23%</td></tr>
+    <tr><th scope="row">Left side</th><td style="--score: 50%">50%</td><td style="--score: 29%">29%</td></tr>
+    <tr><th scope="row">Right side</th><td style="--score: 42%">42%</td><td style="--score: 22%">22%</td></tr>
+  </tbody>
+</table>
+
+Learned alignment narrowed the gap between upper and lower body from **83 to 36 percentage points**. It improved detection on the upper body but lost accuracy on the other three regions. Fixed alignment still had the higher average across distortion types in [Table 1 of our paper]({{ '/assets/pdf/pose-guided-proportional-assessment-paper.pdf' | relative_url }}#page=6).
 
 ## Building controlled comparisons
 
@@ -28,6 +51,8 @@ We compared two ways to bring each pair into the same coordinate system. Our bas
 
 A Siamese convolutional neural network then encoded both skeletons using shared weights. We used the cosine similarity of the two feature vectors to measure how closely the skeletons matched.
 
+<details class="project-details">
+  <summary>Explore the Siamese network and spatial transformer</summary>
 <div class="row align-items-center">
   <div class="col-md-8">
     <figure>
@@ -43,11 +68,4 @@ A Siamese convolutional neural network then encoded both skeletons using shared 
     {% include figure.liquid path="assets/img/projects/pose-layer-key.png" class="img-fluid bg-white rounded" avoid_scaling=true zoomable=true alt="Layer colors for convolution, SELU, adaptive average pooling, sigmoid and fully connected layers" caption="Layer key for the two feature extractors." %}
   </div>
 </div>
-
-## What the average score missed
-
-We distorted one region at a time and used Grad-CAM to see which regions contributed to the similarity score. We counted a match as correct when the unchanged region showed stronger or more extensive activation than the distorted region.
-
-The fixed alignment model achieved higher average accuracy, but its heat maps often emphasized the upper body regardless of where we introduced the distortion. In [Table 1 of our paper]({{ '/assets/pdf/pose-guided-proportional-assessment-paper.pdf' | relative_url }}#page=6), the accuracy gap between lower- and upper-body distortions narrowed from **83 percentage points** with fixed alignment (89% vs. 6%) to **36 points** with learned alignment (59% vs. 23%).
-
-[GitHub repository](https://github.com/ML-1141/pose-guided-proportional-assessment) · [Poster]({{ '/assets/pdf/pose-guided-proportional-assessment-poster.pdf' | relative_url }}) · [Paper]({{ '/assets/pdf/pose-guided-proportional-assessment-paper.pdf' | relative_url }})
+</details>

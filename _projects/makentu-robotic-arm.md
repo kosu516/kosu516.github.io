@@ -6,14 +6,28 @@ img: assets/img/projects/makentu-robotic-arm.jpg
 period: "2026-05"
 ---
 
-Reach for the cone and the robot pulls it away. Our team built a robotic arm to recreate a Turkish ice cream vendor’s sleight of hand. We won the **Best Maker Award**, placing first among 44 teams at MakeNTU 2026.
+[Watch the demo](https://drive.google.com/file/d/1BFXB1GpudO0woDzYfWKCwXtomD88cyo4/view) · [MakeNTU slides](https://github.com/work-tomorrow/turkish-ice-cream/blob/main/docs/MakeNTU26.pdf) · [GitHub](https://github.com/work-tomorrow/turkish-ice-cream)
 
-{% include figure.liquid path=page.img class="project-hero" loading="eager" alt="The orange robotic arm prototype with its wiring and motor controller" %}
+<div class="project-pair">
+  {% include figure.liquid path=page.img class="project-hero" loading="eager" alt="Orange 3D-printed arm with its servo, wiring and cone holder" %}
+  <div>
+    <h2>Just out of reach</h2>
+    <p>Reach for the cone and the robot pulls it away. To recreate a Turkish ice cream vendor’s sleight of hand, we needed the arm to wait for the player to make the first move.</p>
+    <p>I designed the mechanism, implemented hand tracking, and integrated the 3D-printed parts with the motor controls.</p>
+    <p><strong>Best Maker Award</strong><br>1st of 44 teams at MakeNTU 2026</p>
+  </div>
+</div>
 
-## From a reaching hand to a moving cone
+## From a sketch to a moving cone
 
-I designed the arm’s mechanism, implemented hand tracking, and integrated the 3D-printed parts with the motor controls. The challenge was to make the arm react to the person reaching for the cone, so the timing of each move depended on the player.
+A stepper motor turns the base. A servo near the end of the arm tilts the rod that carries the cone. Moving the base and the rod together lets the cone dodge a hand from different directions.
 
-A camera feeds video to MediaPipe on a separate computer. My tracking code sends hand detections over a WebSocket to a Raspberry Pi, which controls the motors. We could test the interaction logic on a laptop using a simulated motor interface before running it on the arm.
+{% include figure.liquid path="assets/img/projects/makentu-mechanism.jpg" class="project-hero" sizes="(max-width: 720px) 100vw, 720px" alt="Our design sketch showing the stepper at the base, the servo on the arm and a coreless motor on the rod" caption="Our MakeNTU design sketch. The red arrows mark the two rotations that position the cone." %}
 
-[GitHub repository](https://github.com/work-tomorrow/turkish-ice-cream) · [Demo video](https://drive.google.com/file/d/1BFXB1GpudO0woDzYfWKCwXtomD88cyo4/view)
+## How the arm decides where to go
+
+1. **Find the hand.** A laptop runs MediaPipe on the camera feed. My tracking code sends the detections to a Raspberry Pi over a WebSocket.
+2. **Compare positions.** The Pi maps the hand into the arm’s vertical plane. Forward kinematics gives the cone’s position from the joint angles, so the controller can compare both positions in centimeters.
+3. **Dodge.** The controller picks a new target within reach of the arm. Inverse kinematics converts it back to joint angles for the motors.
+
+A simulated motor interface let us test the same control loop on a laptop before connecting the physical arm.

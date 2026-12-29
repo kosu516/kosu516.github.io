@@ -6,13 +6,33 @@ img: assets/img/projects/wind-instrument-practice.jpg
 period: "2025-02"
 ---
 
-We moved the keys of a wind instrument onto a pair of gloves. A musician can practice coordinating finger movements and breath on any flat surface, without carrying the instrument.
+[Watch the demo](https://youtu.be/SX3kKxktHw0) · [GitHub](https://github.com/kosu516/113-2-car-car-final)
 
-{% include figure.liquid path=page.img class="project-hero" loading="eager" alt="The practice device's wired gloves and head-mounted breath sensor" %}
+<div class="project-pair">
+  {% include figure.liquid path=page.img class="project-hero" loading="eager" alt="Wired gloves with fingertip switches and a head-mounted breath sensor" %}
+  <div>
+    <h2>A tabletop becomes the instrument</h2>
+    <p>Tap a fingering on the table and blow into the sensor. Your fingers choose the note and your breath controls its volume. Keep the same fingering and blow more softly to play it more quietly.</p>
+    <p>Our team received an <strong>Excellence Award</strong> in NTU’s Cornerstone EECS Design and Implementation course competition.</p>
+  </div>
+</div>
 
-## From a finger press to a note
+## From one fingering to a whole passage
 
-Buttons on the fingertips register which fingers press against the table. A head-mounted pressure sensor measures the player’s breath, and an ADS1115 converts the analog signal into a digital reading. Our ESP-based controller uses the fingering to select a note and breath intensity to control its volume.
+The challenge changes as you learn a piece. At first you need to know which fingers to press. Once you know the notes, you need to prepare for the next one while still playing the current one.
+
+<dl class="practice-modes">
+  <dt>Free Play</dt>
+  <dd>Choose any fingering and hear how the note responds to your breath.</dd>
+  <dt>Fingering Practice</dt>
+  <dd><span class="cue-red">Red</span> marks the target fingers. The device waits until both the fingering and duration are correct, then flashes <span class="cue-green">green</span> to confirm.</dd>
+  <dt>Song Performance</dt>
+  <dd>The song sets the pace. <span class="cue-green">Green</span> shows the current note while <span class="cue-blue">blue</span> previews the next fingering.</dd>
+</dl>
+
+## Inside the gloves and headset
+
+Fingertip switches register each press. An MPXV7002DP pressure sensor measures breath, and an ADS1115 digitizes its signal. The ESP-based controller selects a sound from the SD card and drives a speaker through a MAX98357A amplifier.
 
 <figure>
   <a href="{{ '/assets/img/projects/wind-system.webp' | relative_url }}" target="_blank" rel="noopener">
@@ -21,13 +41,3 @@ Buttons on the fingertips register which fingers press against the table. A head
   </a>
   <figcaption class="caption">The same buttons and breath sensor drive all three modes. The LEDs change roles as the player moves from learning fingerings to keeping time.</figcaption>
 </figure>
-
-## Practicing a passage
-
-- **Free Play** lets the player choose a fingering and blow to hear the note. The device plays audio from an SD card through a MAX98357A amplifier and speaker.
-- **Fingering Practice** lights the target fingers in red. The player repeats the note until both the fingering and duration are correct. A green light confirms the match before the next cue.
-- **Song Performance** sets the pace. Green LEDs show the current note while blue LEDs preview the next fingering, giving the player time to prepare for the change.
-
-Our team received an **Excellence Award** in NTU’s Cornerstone EECS Design and Implementation course competition.
-
-[GitHub repository](https://github.com/kosu516/113-2-car-car-final) · [Watch the YouTube demo](https://youtu.be/SX3kKxktHw0)
