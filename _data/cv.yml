@@ -29,7 +29,7 @@ cv:
 
       - company: NTU Robot Learning Lab
         position: Undergraduate Researcher
-        url: https://nturll.netlify.app/about
+        url: https://nturll.xyz/about
         start_date: 2026-02
         end_date: 2026-06
         highlights:
@@ -42,7 +42,7 @@ cv:
         end_date: 2026-06
         highlights:
           - Independently introduced finite-difference time-domain (FDTD) simulations to screen candidate designs before fabrication, reducing the need for repeated experimental iterations.
-          - Modeled and tuned the optical properties of photonic structures, achieving a 2.8-fold enhancement in light-emission intensity from monolayer two-dimensional semiconductors.
+          - Modeled and optimized the optical properties of photonic structures, achieving a 280% enhancement in light-emission intensity from monolayer two-dimensional semiconductors.
 
     Selected Research Presentations:
       - bullet: "**S.-X. Hsu** (first author), “Distributed Bragg Reflector for Light-Coupling Enhancement in 2D Semiconductor.” *Optics & Photonics Taiwan International Conference*, 2025. Poster presentation · Student Paper Award finalist."
@@ -70,13 +70,14 @@ cv:
         area: Embedded Systems
         links: "[Video](https://youtu.be/XBgxhFKJCHk) · [GitHub](https://github.com/YuHsuan0116/LightDance_Firmware)"
         highlights:
-          - Migrating an eight-year-old Raspberry Pi–based LED performance system to custom ESP32 firmware.
+          - Migrated an eight-year-old Raspberry Pi–based LED performance system to custom ESP32 firmware.
           - Implemented the playback module to synchronize LED animations through frame rendering, timing control, and state-machine transitions.
       - name: Interactive Wind-Instrument Practice Device
         area: Wearable Sensing / Embedded Systems
         links: "[GitHub](https://github.com/kosu516/113-2-car-car-final)"
         highlights:
-          - Built a wearable device for silent wind-instrument practice, combining glove-mounted fingering sensors and breath detection across three training modes.
+          - Built a wearable wind-instrument practice device integrating glove-mounted fingering sensors and breath detection across three training modes.
+          - Received an Excellence Award in NTU’s Cornerstone EECS Design and Implementation course competition.
       - name: Monopoly Game Website
         area: Full-Stack Web Development
         links: "[Demo](https://kosu516.github.io/camp_monopoly/#/notifications) · [GitHub](https://github.com/kosu516/camp_monopoly)"
