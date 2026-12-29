@@ -296,7 +296,23 @@ table.project-results {
   }
 }
 
-.pose-results {
+table.craft-results {
+  td {
+    font-weight: 400;
+  }
+
+  strong {
+    font-weight: 700;
+    color: inherit;
+  }
+
+  u {
+    text-underline-offset: 0.18em;
+  }
+}
+
+.pose-results,
+.chunk-results {
   table-layout: fixed;
   td::after {
     content: "";
@@ -304,7 +320,28 @@ table.project-results {
     margin: 0.25rem 0 0 0.75rem;
     height: 0.4rem;
     border-radius: 0.25rem;
-    background: linear-gradient(to right, var(--global-theme-color) var(--score), var(--global-divider-color) var(--score));
+    background: linear-gradient(to right, var(--bar-color, var(--global-theme-color)) var(--score), var(--global-divider-color) var(--score));
+  }
+}
+
+table.chunk-results {
+  thead tr:last-child th {
+    text-align: right;
+  }
+
+  thead tr:first-child th[colspan] {
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  thead tr:first-child th:last-child,
+  thead tr:last-child th:nth-child(3),
+  td:nth-child(4) {
+    border-left: 1px solid var(--global-divider-color);
+  }
+
+  td:nth-child(even) {
+    --bar-color: color-mix(in srgb, var(--global-text-color) 60%, var(--global-bg-color));
   }
 }
 
