@@ -54,7 +54,7 @@ cv:
         links: "[Project Page](https://gaga999.github.io/CRAFT/) · [GitHub](https://github.com/gaga999/CRAFT)"
         highlights:
           - Co-developed a latent action generation framework that leverages contrastive critic representations for offline goal-conditioned reinforcement learning.
-          - Achieved 54.0% mean success across 16 OGBench manipulation datasets, improving over direct action generation by 11.6 percentage points.
+          - Achieved 54.0% mean success across 16 OGBench manipulation datasets, outperforming the published CRL+AC baseline by 20.1 percentage points.
       - name: Inverted Pendulum Control
         area: Automatic Control / Reinforcement Learning
         links: "[Video](https://www.youtube.com/playlist?list=PLUr_lWGUlEg0)"
