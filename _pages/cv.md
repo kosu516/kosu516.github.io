@@ -108,19 +108,15 @@ description: Si-Xian Hsu’s education, research experience, projects, and techn
                     {% if entry.summary %}
                       <p><em>{{ entry.summary | escape }}</em></p>
                     {% endif %}
-                    {% if title == 'Awards' %}
-                      {{ entry.highlights.first | markdownify }}
-                    {% else %}
-                      {% assign highlights = group_entries | map: 'highlights' | compact %}
-                      {% if highlights.size > 0 %}
-                        <ul>
-                          {% for entry_highlights in highlights %}
-                            {% for item in entry_highlights %}
-                              <li>{{ item | markdownify | remove_first: '<p>' | remove: '</p>' }}</li>
-                            {% endfor %}
+                    {% assign highlights = group_entries | map: 'highlights' | compact %}
+                    {% if highlights.size > 0 %}
+                      <ul>
+                        {% for entry_highlights in highlights %}
+                          {% for item in entry_highlights %}
+                            <li>{{ item | markdownify | remove_first: '<p>' | remove: '</p>' }}</li>
                           {% endfor %}
-                        </ul>
-                      {% endif %}
+                        {% endfor %}
+                      </ul>
                     {% endif %}
                   </div>
                 </li>
@@ -128,6 +124,10 @@ description: Si-Xian Hsu’s education, research experience, projects, and techn
                 <li class="list-group-item">
                   {% if title == 'Projects' %}
                     {% assign project = site.projects | where: 'title', entry.name | first %}
+                    {% unless project %}
+                      {% assign project_slug = entry.name | split: ' — ' | first | slugify %}
+                      {% assign project = site.projects | where: 'slug', project_slug | first %}
+                    {% endunless %}
                     <h3 class="cv-entry-title">
                       {% if project %}
                         <a href="{{ project.url | relative_url }}">{{ entry.name | escape }}</a>

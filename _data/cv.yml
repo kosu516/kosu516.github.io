@@ -44,27 +44,23 @@ cv:
           - Independently introduced finite-difference time-domain (FDTD) simulations to screen candidate designs before fabrication, reducing the need for repeated experimental iterations.
           - Modeled and tuned the optical properties of photonic structures, achieving a 2.8-fold enhancement in light-emission intensity from monolayer two-dimensional semiconductors.
 
-    Awards:
-      - name: MakeNTU Makerathon, Best Maker Award (1st among 44 teams)
-        date: "2026-05"
-        highlights:
-          - Built a robotic arm that mimics a Turkish ice cream vendor by pulling the cone away from approaching hands. Designed the arm’s mechanism and implemented vision-based hand tracking to control its movements through a Raspberry Pi.
-      - name: RCAS Summer Internship Poster Competition, Gold Award (59 participants)
-        date: "2025-08"
-        highlights:
-          - Presented research on light-emission enhancement in 2D semiconductors through a poster and one-minute flash talk.
-
     Selected Research Presentations:
       - bullet: "**S.-X. Hsu** (first author), “Distributed Bragg Reflector for Light-Coupling Enhancement in 2D Semiconductor.” *Optics & Photonics Taiwan International Conference*, 2025. Poster presentation · Student Paper Award finalist."
-      - bullet: "**S.-X. Hsu** (equal contribution), “Pose-Guided Proportional Structure Assessment for 2D Illustrated Characters.” *NTU Machine Learning Course Mini-Conference*, 2025. Accepted for poster presentation."
+      - bullet: "**S.-X. Hsu** (equal contribution), “Pose-Guided Proportional Structure Assessment for 2D Illustrated Characters.” *NTU Machine Learning Course Mini-Conference*, 2025. Poster presentation."
 
     Projects:
+      - name: CRAFT — Latent Action Chunk Generation for Robot Manipulation
+        area: Reinforcement Learning
+        links: "[Project Page](https://gaga999.github.io/CRAFT/) · [GitHub](https://github.com/gaga999/CRAFT)"
+        highlights:
+          - Co-developed a latent action generation framework that leverages contrastive critic representations for offline goal-conditioned reinforcement learning.
+          - Achieved 54.0% mean success across 16 OGBench manipulation datasets, improving over direct action generation by 11.6 percentage points.
       - name: Inverted Pendulum Control
         area: Automatic Control / Reinforcement Learning
         links: "[Video](https://www.youtube.com/playlist?list=PLUr_lWGUlEg0)"
         highlights:
-          - Designed a LabVIEW state machine integrating swing-up, PID stabilization, and recovery, adding a PD recentering controller to address arm drift observed during balancing.
-          - Trained a DQN policy in MuJoCo and deployed it on a physical inverted pendulum, observing variations in performance across experimental sessions.
+          - Designed a LabVIEW controller integrating swing-up, PID stabilization, and automatic recovery, achieving mean settling times of 0.288 s for the rod and 0.433 s for the motor arm across five trials.
+          - Trained a DQN policy in MuJoCo and deployed it on a physical inverted pendulum, observing sensitivity to platform tilt and communication conditions.
       - name: Pose-Guided Proportion Assessment for 2D Characters
         area: Machine Learning
         links: "[GitHub](https://github.com/ML-1141/pose-guided-proportional-assessment)"
@@ -85,7 +81,22 @@ cv:
         area: Full-Stack Web Development
         links: "[Demo](https://kosu516.github.io/camp_monopoly/#/notifications) · [GitHub](https://github.com/kosu516/camp_monopoly)"
         highlights:
-          - Extended a full-stack multiplayer game platform with updated game mechanics, administrative tools, and automated data backups.
+          - Implemented six action cards and eight in-game events using React and Express, and redesigned the scoring system to prevent double-counting of team assets.
+
+    Awards:
+      - name: Robot Perception and Learning, Best Paper Award (1st among 19 teams)
+        date: "2026-12"
+        highlights:
+          - Presented CRAFT at the course’s final poster session, comparing latent and direct action generation.
+      - name: MakeNTU Makerathon, Best Maker Award (1st among 44 teams)
+        date: "2026-05"
+        highlights:
+          - Built a robotic arm that mimics a Turkish ice cream vendor by pulling the cone away from approaching hands.
+          - Designed the arm’s mechanism and implemented vision-based hand tracking to control its movements through a Raspberry Pi.
+      - name: RCAS Summer Internship Poster Competition, Gold Award (59 participants)
+        date: "2025-08"
+        highlights:
+          - Presented research on light-emission enhancement in 2D semiconductors through a poster and one-minute flash talk.
 
     Technical Skills:
       - label: Programming
@@ -115,8 +126,6 @@ cv:
         position: Director of Facilities and Events
         start_date: 2026-08
         end_date: present
-        highlights:
-          - Proposed revisions to departmental credit requirements, advocated for student access to shared spaces, and provided guidance to student association event organizers.
       - company: NTU Electrical Engineering Girls’ Volleyball Team
         position: Captain
         start_date: 2026-08
@@ -125,8 +134,6 @@ cv:
         position: Vice Captain
         start_date: 2025-08
         end_date: 2026-07
-        highlights:
-          - Led twice-weekly team practices and organized winter and summer break training sessions and team outings.
       - company: NTU EE LightDance Team
         position: Dancer Team Lead
         start_date: 2026-06
