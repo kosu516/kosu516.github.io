@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CRAFT for Robot Manipulation
-description: Fall 2026 · Generating robot actions in the critic’s latent space raised mean success from 42.4% to 54.0% on 16 OGBench datasets.
+description: Fall 2026 · CRAFT generates action chunks in the critic’s latent space. Across 16 OGBench datasets, it achieved 54.0% mean success compared with 33.9% for the published CRL + AC baseline.
 img: assets/img/projects/craft-puzzle.png
 period: "2026-12"
 featured: true
